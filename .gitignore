@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kaggle API credentials
+kaggle.json
+.env
+
+# Local data dumps
+*.csv
+*.parquet
+*.zip
+data/
