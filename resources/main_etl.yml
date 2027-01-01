@@ -8,25 +8,39 @@ resources:
             notebook_path: src/01_bronze_ingest
             source: GIT
           environment_key: Default
-        - task_key: Silver_transformation
+        - task_key: Silver_transfomation
           depends_on:
             - task_key: Bronze_ingest
           notebook_task:
             notebook_path: src/02_silver_transformation
             source: GIT
           environment_key: Default
-        - task_key: Gold_sales_over_time
+        - task_key: Gold_brand_perfomance
           depends_on:
-            - task_key: Silver_transformation
+            - task_key: Silver_transfomation
+          notebook_task:
+            notebook_path: src/03_branc_performance
+            source: GIT
+          environment_key: Default
+        - task_key: Gold_product_performance
+          depends_on:
+            - task_key: Silver_transfomation
+          notebook_task:
+            notebook_path: src/03_product_performance
+            source: GIT
+          environment_key: Default
+        - task_key: Sivler_sales_over_time
+          depends_on:
+            - task_key: Silver_transfomation
           notebook_task:
             notebook_path: src/02_2_sales_over_time
             source: GIT
           environment_key: Default
-        - task_key: Gold_brand_performance
+        - task_key: Gold_daily_metrics
           depends_on:
-            - task_key: Silver_transformation
+            - task_key: Silver_transfomation
           notebook_task:
-            notebook_path: src/03_brand_performance
+            notebook_path: src/03_daily_fully_metrics
             source: GIT
           environment_key: Default
       git_source:
@@ -40,3 +54,4 @@ resources:
           spec:
             environment_version: "6"
       performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/${workspace.current_user.userName}/ecomerce/resources
