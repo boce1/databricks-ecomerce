@@ -7,18 +7,8 @@ bundle:
 include:
   - resources/*.yml
 
-# Variable declarations. These variables are assigned in the dev target below.
-variables:
-  catalog:
-    description: The catalog to use
-  schema:
-    description: The schema to use
-
 targets:
   dev:
-    # The default target uses 'mode: development' to create a development copy.
-    # - Deployed resources get prefixed with '[dev my_user_name]'
-    # - Any job schedules and triggers are paused by default.
     mode: development
     default: true
     workspace:

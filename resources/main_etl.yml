@@ -1,0 +1,42 @@
+resources:
+  jobs:
+    main_etl:
+      name: main_etl
+      tasks:
+        - task_key: Bronze_ingest
+          notebook_task:
+            notebook_path: src/01_bronze_ingest
+            source: GIT
+          environment_key: Default
+        - task_key: Silver_transformation
+          depends_on:
+            - task_key: Bronze_ingest
+          notebook_task:
+            notebook_path: src/02_silver_transformation
+            source: GIT
+          environment_key: Default
+        - task_key: Gold_sales_over_time
+          depends_on:
+            - task_key: Silver_transformation
+          notebook_task:
+            notebook_path: src/02_2_sales_over_time
+            source: GIT
+          environment_key: Default
+        - task_key: Gold_brand_performance
+          depends_on:
+            - task_key: Silver_transformation
+          notebook_task:
+            notebook_path: src/03_brand_performance
+            source: GIT
+          environment_key: Default
+      git_source:
+        git_url: https://github.com/boce1/databricks-ecomerce.git
+        git_provider: gitHub
+        git_branch: main
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
