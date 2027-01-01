@@ -231,3 +231,5 @@ kaggle.json
 *.parquet
 *.zip
 data/
+
+resources/main_etl.dbjob.json
